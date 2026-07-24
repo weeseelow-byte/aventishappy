@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generative AI &amp; Agentic AI for the Workplace — Aventis Learning Group</title>
+<meta name="description" content="A practical 2-day SkillsFuture course for managers and executives. Learn ChatGPT, Claude, NotebookLM and Agentic AI to finish real office work faster. No coding required.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7FAF8;
+    --bg-panel:#FFFFFF;
+    --ink:#10241F;
+    --ink-soft:#3C534C;
+    --mint:#12A783;
+    --mint-deep:#0B6B54;
+    --mint-pale:#E3F4EE;
+    --citrus:#FF8A3D;
+    --citrus-deep:#E56E1F;
+    --line:#DCE6E1;
+    --display: "Space Grotesk", ui-sans-serif, sans-serif;
+    --body: "IBM Plex Sans", ui-sans-serif, sans-serif;
+    --max: 1120px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.6;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:var(--display);
+    color:var(--ink);
+    line-height:1.12;
+    margin:0 0 .5em;
+    letter-spacing:-0.01em;
+  }
+  p{ margin:0 0 1em; color:var(--ink-soft); }
+  a{ color:inherit; }
+  img,svg{ max-width:100%; display:block; }
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 24px; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--body); font-weight:600; font-size:13px;
+    letter-spacing:.06em; text-transform:uppercase;
+    color:var(--mint-deep);
+    background:var(--mint-pale);
+    border-radius:999px;
+    padding:6px 14px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px; border-radius:50%;
+    background:var(--mint);
+    display:inline-block;
+  }
+  section{ padding:88px 0; }
+  section.tight{ padding:64px 0; }
+  .section-head{ max-width:640px; margin-bottom:48px; }
+  .section-head h2{ font-size:clamp(28px,3.6vw,38px); }
+  .section-head p{ font-size:17px; }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family:var(--body); font-weight:600; font-size:15.5px;
+    padding:14px 26px; border-radius:10px;
+    text-decoration:none; border:2px solid transparent;
+    cursor:pointer; transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn-primary{ background:var(--citrus); color:#1A1006; }
+  .btn-primary:hover{ background:var(--citrus-deep); }
+  .btn-outline{ background:transparent; border-color:rgba(16,36,31,.22); color:var(--ink); }
+  .btn-outline:hover{ border-color:var(--ink); }
+  .btn-ghost-light{ background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.5); color:#fff; }
+  .btn-ghost-light:hover{ background:rgba(255,255,255,.2); }
+  .btn-row{ display:flex; flex-wrap:wrap; gap:14px; }
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky; top:0; z-index:20;
+    background:rgba(247,250,248,.9); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 0; }
+  .brand{ font-family:var(--display); font-weight:700; font-size:19px; }
+  .brand span{ color:var(--mint-deep); }
+  .nav .btn{ padding:10px 20px; font-size:14px; }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding:64px 0 40px; overflow:hidden; }
+  .hero-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; }
+  .hero h1{ font-size:clamp(34px,5vw,54px); }
+  .hero .lede{ font-size:19px; color:var(--ink-soft); max-width:520px; }
+  .trust-line{
+    margin-top:28px; font-size:14px; color:var(--ink-soft);
+    display:flex; align-items:center; gap:10px;
+  }
+  .trust-line strong{ color:var(--mint-deep); }
+
+  /* Signature: time-compression bar */
+  .time-card{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:18px;
+    padding:32px; box-shadow:0 20px 45px -25px rgba(11,107,84,.35);
+  }
+  .time-card .label{ font-size:13px; font-weight:600; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; margin-bottom:18px; }
+  .bar-row{ display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+  .bar-row .tag{ width:64px; font-size:13px; font-weight:600; color:var(--ink-soft); flex-shrink:0; }
+  .bar-track{ flex:1; background:var(--mint-pale); border-radius:8px; height:34px; overflow:hidden; }
+  .bar-fill{ height:100%; border-radius:8px; display:flex; align-items:center; justify-content:flex-end; padding-right:12px; font-size:13px; font-weight:600; color:#fff; }
+  .bar-fill.before{ width:100%; background:linear-gradient(90deg,var(--ink-soft),#5A736C); }
+  .bar-fill.after{ width:37%; background:linear-gradient(90deg,var(--mint),var(--mint-deep)); }
+  .time-card .footnote{ font-size:13.5px; color:var(--ink-soft); margin-top:6px; margin-bottom:0; }
+
+  /* ---------- Why Learn AI ---------- */
+  .reason-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .reason-card{ background:var(--bg-panel); border:1px solid var(--line); border-radius:16px; padding:26px; }
+  .reason-card .num{ font-family:var(--display); font-weight:700; font-size:14px; color:var(--mint-deep); margin-bottom:14px; }
+  .reason-card h3{ font-size:17px; margin-bottom:8px; }
+  .reason-card p{ font-size:14.5px; margin-bottom:0; }
+
+  /* ---------- Who should attend ---------- */
+  .attend-section{ background:var(--mint-deep); color:#fff; border-radius:24px; margin:0 24px; padding:64px 48px; }
+  .attend-section .wrap{ padding:0; max-width:none; }
+  .attend-section .section-head h2, .attend-section .section-head p{ color:#fff; }
+  .attend-section .section-head p{ color:rgba(255,255,255,.82); }
+  .pill-grid{ display:flex; flex-wrap:wrap; gap:12px; margin-bottom:28px; }
+  .pill{
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.28);
+    border-radius:999px; padding:10px 18px; font-size:14.5px; font-weight:500;
+  }
+  .attend-note{ font-size:15px; color:rgba(255,255,255,.9); max-width:560px; margin-bottom:0; }
+
+  /* ---------- Outcomes checklist ---------- */
+  .outcome-list{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:16px 32px; }
+  .outcome-list li{ display:flex; gap:12px; align-items:flex-start; font-size:15.5px; color:var(--ink); }
+  .check{
+    flex-shrink:0; width:22px; height:22px; border-radius:6px; background:var(--mint-pale);
+    color:var(--mint-deep); display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:700; margin-top:2px;
+  }
+
+  /* ---------- Highlights ---------- */
+  .highlight-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .highlight-card{ background:var(--bg-panel); border:1px solid var(--line); border-radius:16px; padding:26px; }
+  .highlight-card .dot{ width:10px; height:10px; border-radius:50%; background:var(--citrus); margin-bottom:16px; }
+  .highlight-card h3{ font-size:16.5px; margin-bottom:6px; }
+  .highlight-card p{ font-size:14.5px; margin-bottom:0; }
+
+  /* ---------- Course outline ---------- */
+  .day-block{ background:var(--bg-panel); border:1px solid var(--line); border-radius:18px; padding:32px 36px; margin-bottom:22px; }
+  .day-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:20px; }
+  .day-head .day-tag{ font-family:var(--display); font-weight:700; font-size:14px; color:#fff; background:var(--mint); border-radius:999px; padding:6px 16px; }
+  .day-head h3{ font-size:20px; margin:0; }
+  .session-list{ list-style:none; margin:0; padding:0; display:grid; gap:14px; }
+  .session-list li{ display:flex; gap:16px; align-items:flex-start; padding-top:14px; border-top:1px solid var(--line); font-size:15px; }
+  .session-list li:first-child{ border-top:none; padding-top:0; }
+  .session-list .s-num{ font-family:var(--display); font-weight:600; color:var(--ink-soft); font-size:14px; width:24px; flex-shrink:0; }
+
+  /* ---------- Tools ---------- */
+  .tool-row{ display:flex; flex-wrap:wrap; gap:14px; }
+  .tool-chip{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:12px;
+    padding:16px 22px; font-family:var(--display); font-weight:600; font-size:15.5px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .tool-chip .swatch{ width:10px; height:10px; border-radius:3px; background:var(--mint); }
+
+  /* ---------- Applications grid ---------- */
+  .app-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .app-cell{ background:var(--bg-panel); padding:28px; }
+  .app-cell h3{ font-size:16px; margin-bottom:6px; }
+  .app-cell p{ font-size:14px; margin-bottom:0; }
+
+  /* ---------- Why Aventis ---------- */
+  .why-grid{ display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:start; }
+  .why-list{ list-style:none; margin:0; padding:0; display:grid; gap:22px; }
+  .why-list li{ display:flex; gap:16px; }
+  .why-list .mark{ font-family:var(--display); font-weight:700; color:var(--mint-deep); font-size:15px; padding-top:2px; }
+  .why-list h3{ font-size:16.5px; margin-bottom:4px; }
+  .why-list p{ font-size:14.5px; margin-bottom:0; }
+  .why-quote{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:18px; padding:34px;
+  }
+  .why-quote p.big{ font-family:var(--display); font-size:21px; color:var(--ink); font-weight:600; line-height:1.4; }
+  .why-quote .attrib{ font-size:14px; color:var(--ink-soft); margin-top:16px; margin-bottom:0; }
+
+  /* ---------- FAQ ---------- */
+  .faq-list{ display:grid; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .faq-list details{ background:var(--bg-panel); padding:22px 26px; }
+  .faq-list summary{
+    cursor:pointer; font-family:var(--display); font-weight:600; font-size:16px;
+    list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px;
+  }
+  .faq-list summary::-webkit-details-marker{ display:none; }
+  .faq-list summary::after{
+    content:"+"; font-size:22px; color:var(--mint-deep); flex-shrink:0; transition:transform .15s ease;
+  }
+  .faq-list details[open] summary::after{ transform:rotate(45deg); }
+  .faq-list details p{ margin-top:14px; font-size:15px; }
+
+  /* ---------- Final CTA ---------- */
+  .cta-final{
+    background:var(--ink); color:#fff; border-radius:28px; margin:0 24px;
+    padding:72px 48px; text-align:center;
+  }
+  .cta-final .wrap{ max-width:640px; padding:0; margin:0 auto; }
+  .cta-final h2{ color:#fff; font-size:clamp(28px,4vw,42px); }
+  .cta-final p{ color:rgba(255,255,255,.78); font-size:17px; }
+  .cta-final .btn-row{ justify-content:center; margin-top:12px; }
+
+  /* ---------- Footer ---------- */
+  footer{ padding:48px 0 64px; }
+  footer .foot-grid{ display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:28px; }
+  footer p{ font-size:13px; color:var(--ink-soft); max-width:560px; }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .reason-grid{ grid-template-columns:1fr 1fr; }
+    .highlight-grid{ grid-template-columns:1fr 1fr; }
+    .app-grid{ grid-template-columns:1fr 1fr; }
+    .outcome-list{ grid-template-columns:1fr; }
+    .why-grid{ grid-template-columns:1fr; }
+    .attend-section{ padding:48px 28px; margin:0 12px; }
+    .cta-final{ margin:0 12px; padding:56px 28px; }
+  }
+  @media (max-width:560px){
+    .reason-grid{ grid-template-columns:1fr; }
+    .highlight-grid{ grid-template-columns:1fr; }
+    .app-grid{ grid-template-columns:1fr; }
+    .day-block{ padding:26px 22px; }
+    section{ padding:64px 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .btn{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <div class="brand">Aventis <span>Learning Group</span></div>
+    <a href="#enquire" class="btn btn-primary">Enquire Now</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">SkillsFuture &amp; WSQ Funded · 2-Day Course</span>
+      <h1>Turn an 8-hour report into a 3-hour report.</h1>
+      <p class="lede">A hands-on course for managers, executives and business owners who want to use ChatGPT, Claude, NotebookLM and Agentic AI to get through real office work — reports, slides, minutes, proposals — in a fraction of the time. No coding. No jargon.</p>
+      <div class="btn-row">
+        <a href="#enquire" class="btn btn-primary">Enquire Now</a>
+        <a href="#brochure" class="btn btn-outline">Download Brochure</a>
+      </div>
+      <div class="trust-line">
+        <span><strong>From ~$36</strong> after SkillsFuture funding for eligible Singaporeans &amp; PRs. Absentee payroll funding available for companies.</span>
+      </div>
+    </div>
+    <div class="time-card">
+      <div class="label">A typical report, before and after</div>
+      <div class="bar-row">
+        <span class="tag">Before</span>
+        <div class="bar-track"><div class="bar-fill before">8 hours</div></div>
+      </div>
+      <div class="bar-row">
+        <span class="tag">After</span>
+        <div class="bar-track"><div class="bar-fill after">~3 hours</div></div>
+      </div>
+      <p class="footnote">Based on practical workflows taught in class — drafting, research and formatting handed to AI, review and judgment kept with you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY LEARN AI -->
+<section id="why-learn">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why Learn AI</span>
+      <h2>You don't need to become a programmer to benefit from AI.</h2>
+      <p>You need a practical way to use it for the work already on your desk. Here's what changes once you do.</p>
+    </div>
+    <div class="reason-grid">
+      <div class="reason-card">
+        <div class="num">01</div>
+        <h3>Your first draft appears in minutes</h3>
+        <p>The blank page — for a report, an email, a proposal — stops being the hard part.</p>
+      </div>
+      <div class="reason-card">
+        <div class="num">02</div>
+        <h3>It's the skill being asked for now</h3>
+        <p>Managers who use AI well are being handed more responsibility, not less.</p>
+      </div>
+      <div class="reason-card">
+        <div class="num">03</div>
+        <h3>It's easier than it looks</h3>
+        <p>You write plain-English instructions, the way you'd brief a new staff member — not code.</p>
+      </div>
+      <div class="reason-card">
+        <div class="num">04</div>
+        <h3>It pays for itself fast</h3>
+        <p>Save four or five hours in your first working week and the course fee is covered many times over.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO SHOULD ATTEND -->
+<section class="tight">
+  <div class="wrap">
+    <div class="attend-section">
+      <div class="section-head">
+        <span class="eyebrow" style="background:rgba(255,255,255,.14); color:#fff;">Who Should Attend</span>
+        <h2>If your day involves writing, reporting or documenting — this is for you.</h2>
+        <p>No technical background needed. If you're comfortable with email and Word, you're ready.</p>
+      </div>
+      <div class="pill-grid">
+        <span class="pill">Managers &amp; team leads</span>
+        <span class="pill">Executives &amp; PMETs</span>
+        <span class="pill">Business owners</span>
+        <span class="pill">HR, Admin &amp; Ops</span>
+        <span class="pill">Finance professionals</span>
+        <span class="pill">Anyone writing reports, slides or SOPs</span>
+      </div>
+      <p class="attend-note">Most of our participants are between 40 and 60, mid-career, and have never written a line of code — and none of them need to, to get value from this course.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING OUTCOMES -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Learning Outcomes</span>
+      <h2>What you'll be able to do by the end of Day 2</h2>
+      <p>Every outcome here is something you can use back at your desk the next working day.</p>
+    </div>
+    <ul class="outcome-list">
+      <li><span class="check">✓</span>Draft a report, proposal or set of minutes in under 30 minutes</li>
+      <li><span class="check">✓</span>Turn a meeting recording into clean minutes, action items and a follow-up email</li>
+      <li><span class="check">✓</span>Build a digital assistant that reads your own company documents and answers questions (NotebookLM)</li>
+      <li><span class="check">✓</span>Set up simple agentic workflows that complete multi-step tasks without repeating instructions</li>
+      <li><span class="check">✓</span>Use a repeatable prompt framework that gets it right the first time</li>
+      <li><span class="check">✓</span>Judge when AI output is safe to use — and when to check it yourself</li>
+    </ul>
+  </div>
+</section>
+
+<!-- COURSE HIGHLIGHTS -->
+<section class="tight">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Course Highlights</span>
+      <h2>What the two days actually look like</h2>
+    </div>
+    <div class="highlight-grid">
+      <div class="highlight-card"><div class="dot"></div><h3>Small, hands-on classes</h3><p>Bring your own laptop and work on your own real documents where possible.</p></div>
+      <div class="highlight-card"><div class="dot"></div><h3>Practical exercises</h3><p>Built around real workplace tasks, not toy examples.</p></div>
+      <div class="highlight-card"><div class="dot"></div><h3>A prompt library to keep</h3><p>Course notes and templates you take back and reuse at work.</p></div>
+      <div class="highlight-card"><div class="dot"></div><h3>Certificate of completion</h3><p>Recognised for your professional development record.</p></div>
+      <div class="highlight-card"><div class="dot"></div><h3>Lunch included, both days</h3><p>Buffet lunch provided so you can focus on the class.</p></div>
+      <div class="highlight-card"><div class="dot"></div><h3>Funding-eligible</h3><p>SkillsFuture Credit and WSQ funding apply; absentee payroll funding for sponsoring companies.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2-DAY COURSE OUTLINE -->
+<section id="outline">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">2-Day Course Outline</span>
+      <h2>From first prompt to a finished piece of work</h2>
+    </div>
+
+    <div class="day-block">
+      <div class="day-head"><span class="day-tag">Day 1</span><h3>Foundations — getting AI to do useful work</h3></div>
+      <ul class="session-list">
+        <li><span class="s-num">01</span>How ChatGPT and Claude actually work, explained in plain English</li>
+        <li><span class="s-num">02</span>The prompt framework — briefing AI the way you'd brief a new hire</li>
+        <li><span class="s-num">03</span>Turning meeting notes into minutes and a ready-to-send follow-up email</li>
+        <li><span class="s-num">04</span>Drafting reports, proposals and SOPs from a rough outline</li>
+      </ul>
+    </div>
+
+    <div class="day-block">
+      <div class="day-head"><span class="day-tag">Day 2</span><h3>Going further — Agentic AI and NotebookLM</h3></div>
+      <ul class="session-list">
+        <li><span class="s-num">05</span>NotebookLM — building a research assistant from your own documents</li>
+        <li><span class="s-num">06</span>Agentic AI — workflows that carry out multi-step tasks on their own</li>
+        <li><span class="s-num">07</span>Building your personal prompt library for recurring work</li>
+        <li><span class="s-num">08</span>Putting it together — a real task, start to finish, in class</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- AI TOOLS COVERED -->
+<section class="tight">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">AI Tools Covered</span>
+      <h2>Everything is taught hands-on, tool by tool</h2>
+    </div>
+    <div class="tool-row">
+      <span class="tool-chip"><span class="swatch"></span>ChatGPT</span>
+      <span class="tool-chip"><span class="swatch"></span>Claude</span>
+      <span class="tool-chip"><span class="swatch"></span>NotebookLM</span>
+      <span class="tool-chip"><span class="swatch"></span>Agentic AI workflows</span>
+      <span class="tool-chip"><span class="swatch"></span>Prompt engineering framework</span>
+      <span class="tool-chip"><span class="swatch"></span>Workplace automation basics</span>
+    </div>
+  </div>
+</section>
+
+<!-- WORKPLACE APPLICATIONS -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Workplace Applications</span>
+      <h2>Where this shows up in your actual job</h2>
+    </div>
+    <div class="app-grid">
+      <div class="app-cell"><h3>Reports &amp; proposals</h3><p>From a rough outline to a structured first draft.</p></div>
+      <div class="app-cell"><h3>Meeting minutes</h3><p>Recording to clean minutes and action items, automatically.</p></div>
+      <div class="app-cell"><h3>Emails &amp; correspondence</h3><p>Faster replies that still sound like you.</p></div>
+      <div class="app-cell"><h3>SOPs &amp; documentation</h3><p>Turn scattered notes into a document a new hire could follow.</p></div>
+      <div class="app-cell"><h3>Research &amp; summaries</h3><p>Long documents distilled into what you actually need to know.</p></div>
+      <div class="app-cell"><h3>Slide decks</h3><p>A working outline and structure before you touch PowerPoint.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY AVENTIS -->
+<section class="tight">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why Aventis</span>
+      <h2>A practical training provider, not a lecture hall</h2>
+    </div>
+    <div class="why-grid">
+      <ul class="why-list">
+        <li><span class="mark">01</span><div><h3>Established SkillsFuture &amp; WSQ provider</h3><p>Recognised training approved for funding in Singapore.</p></div></li>
+        <li><span class="mark">02</span><div><h3>Trainers who use these tools at work</h3><p>Taught from real business use, not just theory.</p></div></li>
+        <li><span class="mark">03</span><div><h3>Small, practical class sizes</h3><p>Built for doing the work in the room, not just watching slides.</p></div></li>
+        <li><span class="mark">04</span><div><h3>Support after the course</h3><p>Templates and refresher materials to keep using what you learned.</p></div></li>
+      </ul>
+      <div class="why-quote">
+        <p class="big">"Bring the report you're stuck on. Leave with it mostly done — and a way to do the next one faster."</p>
+        <p class="attrib">— What most participants take away from Day 1</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Before you enquire</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Do I need any technical background?</summary>
+        <p>No. If you're comfortable using email and Word, you have everything you need to start.</p>
+      </details>
+      <details>
+        <summary>Is this a coding course?</summary>
+        <p>No. This is a practical workplace productivity course. You write instructions in plain English, not code.</p>
+      </details>
+      <details>
+        <summary>Can my company sponsor this?</summary>
+        <p>Yes. Absentee payroll funding is available, and many participants attend with their employer's support. Speak with Joel about arranging this for your team.</p>
+      </details>
+      <details>
+        <summary>How much does it cost after funding?</summary>
+        <p>Fees can be as low as around $36 for eligible Singaporeans and PRs, depending on funding eligibility. We'll confirm your exact fee when you enquire.</p>
+      </details>
+      <details>
+        <summary>Will I be able to use this immediately?</summary>
+        <p>Yes. Every session is built around a real workplace task, so you leave with something you can apply the next working day.</p>
+      </details>
+      <details>
+        <summary>What if I've never used ChatGPT before?</summary>
+        <p>That's completely fine. The course starts from the basics before moving into more advanced workflows on Day 2.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="enquire">
+  <div class="wrap">
+    <div class="cta-final">
+      <span class="eyebrow" style="background:rgba(255,255,255,.14); color:#fff;">Next Intake Enrolling Now</span>
+      <h2>Your next report shouldn't take all day.</h2>
+      <p>Speak with Joel about the next available intake, or download the full course brochure to share with your manager or HR team.</p>
+      <div class="btn-row">
+        <a href="mailto:enquiry@aventis.edu.sg?subject=Enquiry%3A%20Generative%20AI%20%26%20Agentic%20AI%20for%20the%20Workplace" class="btn btn-primary">Enquire Now</a>
+        <a href="#brochure" class="btn btn-ghost-light">Download Brochure</a>
+        <a href="tel:+6560000000" class="btn btn-ghost-light">Call Joel</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="brochure">
+  <div class="wrap foot-grid">
+    <div class="brand">Aventis <span>Learning Group</span></div>
+    <p>Course fees, funding eligibility and intake dates are subject to change and confirmation at point of enquiry. SkillsFuture Credit and WSQ funding are subject to individual and course eligibility criteria. Replace placeholder contact details and brochure link above with your live enquiry form, phone number and PDF brochure.</p>
+  </div>
+</footer>
+
+</body>
+</html>
